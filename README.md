@@ -18,7 +18,6 @@ name, change them in `index.html`.
 
 Search `index.html` for `TODO`:
 
-- authors and affiliations
 - links of the Paper, arXiv and Code buttons
 - the BibTeX entry
 

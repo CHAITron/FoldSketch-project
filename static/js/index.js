@@ -318,7 +318,13 @@
           x.setAttribute("aria-selected", on ? "true" : "false");
           x.tabIndex = on ? 0 : -1;
           x.parentNode.classList.toggle("is-active", on);
-          document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+          var pane = document.getElementById(x.getAttribute("aria-controls"));
+          pane.hidden = !on;
+          if (on) {
+            Array.prototype.forEach.call(pane.querySelectorAll("img"), function (img) {
+              if (img.complete && img.naturalWidth === 0) { retry(img); }
+            });
+          }
         });
       }
       tabs.forEach(function (t, i) {
@@ -345,7 +351,39 @@
     });
   }
 
+  // An image that fails to load (for example a 404 cached during the first GitHub Pages deploy) is fetched once more,
+  // bypassing the cache, instead of staying broken.
+  function retry(img) {
+    if (img.getAttribute("data-retried")) { return; }
+    img.setAttribute("data-retried", "1");
+    var base = img.getAttribute("src").split("?")[0];
+    window.setTimeout(function () { img.src = base + "?r=" + Date.now(); }, 300);
+  }
+  function initImages() {
+    Array.prototype.forEach.call(document.images, function (img) {
+      img.addEventListener("error", function () { retry(img); });
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) { retry(img); }
+    });
+  }
+
+  // The navbar's menu button on narrow screens (as on SketchDeco / Nerfies).
+  function initNavbar() {
+    Array.prototype.forEach.call(document.querySelectorAll(".navbar-burger"), function (b) {
+      var menu = document.getElementById(b.getAttribute("data-target"));
+      function toggle() {
+        var on = !b.classList.contains("is-active");
+        b.classList.toggle("is-active", on);
+        if (menu) { menu.classList.toggle("is-active", on); }
+        b.setAttribute("aria-expanded", on ? "true" : "false");
+      }
+      b.addEventListener("click", toggle);
+      b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initImages();
+    initNavbar();
     initFolds();
     initVideo();
     initTabs();

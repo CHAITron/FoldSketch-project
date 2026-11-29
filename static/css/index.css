@@ -39,8 +39,15 @@ a:hover { color: #1f4fa8; }
 /* ---------- Ink Free (outlined, see README) ---------- */
 svg.ink { display: inline-block; vertical-align: -0.3em; overflow: visible; }
 
+/* ---------- navbar (as on SketchDeco) ---------- */
+.navbar { min-height: 3.25rem; background: #fff; }
+.navbar .home-link { color: #4a4a4a; }
+.navbar .home-link:hover, .navbar .home-link:focus-visible { color: var(--orange); background: transparent; }
+.navbar .home-link .icon svg { width: 1.15rem; height: 1.15rem; }
+.navbar-burger { color: #4a4a4a; }
+
 /* ---------- hero ---------- */
-.hero.top .hero-body { padding: 3.2rem 1.5rem 1.2rem; }
+.hero.top .hero-body { padding: 1.6rem 1.5rem 1.2rem; }
 .publication-title { font-weight: 700; letter-spacing: -0.01em; line-height: 1.12; }
 .publication-title .name { display: block; font-size: 1.15em; }
 .publication-title .sub { display: block; text-wrap: balance; font-weight: 400; font-size: 0.62em; letter-spacing: 0; color: #3c4043; margin-top: 0.35rem; }
@@ -55,7 +62,7 @@ svg.ink { display: inline-block; vertical-align: -0.3em; overflow: visible; }
 /* ---------- teaser video ---------- */
 .hero.teaser .hero-body { padding: 0.6rem 1.5rem 0.5rem; }
 .video-wrap { position: relative; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--hair);
-  margin: 0 auto; max-width: max(640px, min(1152px, calc((100vh - 300px) * 16 / 9))); }
+  margin: 0 auto; max-width: max(640px, min(1152px, calc((100vh - 335px) * 16 / 9))); }
 .video-wrap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; }
 .video-controls { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
 .vbtn { display: inline-flex; align-items: center; gap: 0.35rem; border: 0; border-radius: 999px; padding: 0.38rem 0.75rem;
@@ -200,6 +207,8 @@ svg.ink { display: inline-block; vertical-align: -0.3em; overflow: visible; }
 
 .pair-tabs { margin-bottom: 1.1rem !important; }
 .pair-tabs li a { font-weight: 500; }
+.pair-tabs li a:focus { outline: none; }
+.pair-tabs li a:focus-visible { outline: 2px solid var(--orange); outline-offset: -5px; border-radius: 999px; }
 .dot { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; margin-right: 0.45em; vertical-align: 0.02em; }
 .dot.v { background: var(--orange); }
 .dot.h { background: var(--blue); }
@@ -245,10 +254,10 @@ pre.bibtex { background: #f6f6f4; border-radius: 10px; padding: 1.2rem 1.3rem; f
 .footer p { font-size: 0.88rem; color: #5f6368; }
 
 @media (max-width: 768px) {
+  .hero.top .hero-body { padding-top: 0.8rem; }
   .content.abstract { text-align: left !important; }
   .lead, .numbers { text-align: left; }
   .publication-title .sub { font-size: 0.58em; }
-  .hero.top .hero-body { padding-top: 2.2rem; }
   .publication-title { font-size: 2.1rem !important; }
   .section { padding: 2.6rem 1rem; }
   .video-controls { right: 8px; bottom: 8px; }
